@@ -1,7 +1,6 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
-  darkMode: "class",
   content: [
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
@@ -9,20 +8,22 @@ const config: Config = {
   ],
   theme: {
     extend: {
-      backgroundImage: {
-        "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
-        "gradient-conic":
-          "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
-      },
       colors: {
-        "accent-1": "#FAFAFA",
-        "accent-2": "#EAEAEA",
-        "accent-7": "#333",
-        success: "#0070f3",
-        cyan: "#79FFE1",
+        paper: "var(--paper)",
+        "paper-deep": "var(--paper-deep)",
+        ink: "var(--ink)",
+        "ink-muted": "var(--ink-muted)",
+        rule: "var(--rule)",
+        accent: "var(--accent)",
+        highlight: "var(--highlight)",
       },
-      spacing: {
-        28: "7rem",
+      fontFamily: {
+        display: ["var(--font-display)", "Georgia", "serif"],
+        serif: ["var(--font-serif)", "Georgia", "serif"],
+        sans: ["var(--font-sans)", "Helvetica", "sans-serif"],
+      },
+      maxWidth: {
+        reading: "65ch",
       },
       letterSpacing: {
         tighter: "-.04em",
@@ -32,10 +33,6 @@ const config: Config = {
         "6xl": "2.75rem",
         "7xl": "4.5rem",
         "8xl": "6.25rem",
-      },
-      boxShadow: {
-        sm: "0 5px 10px rgba(0, 0, 0, 0.12)",
-        md: "0 8px 30px rgba(0, 0, 0, 0.12)",
       },
     },
   },

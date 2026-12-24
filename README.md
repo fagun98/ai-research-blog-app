@@ -1,109 +1,72 @@
-# Blog Starter App
+# AI Démêlé Studio
 
-A modern, TypeScript-powered blog application built with Next.js 15, featuring static site generation, Markdown support, and a beautiful responsive design.
+A vintage newsprint front page for clear explainers of AI research papers. Content lives in Supabase. The Next.js app reads published articles with ISR and accepts a daily three-paper ingest API so new editions do not need git commits.
 
-## Features
+## Stack
 
-- 🚀 **Next.js 15** with App Router
-- 📝 **Markdown Support** for blog posts
-- 🎨 **Tailwind CSS** for styling
-- 📱 **Responsive Design** 
-- 🌙 **Dark/Light Theme** support
-- ⚡ **Static Site Generation** for optimal performance
-- 🔍 **SEO Optimized**
-- 📊 **TypeScript** for type safety
+- Next.js 15 App Router
+- TypeScript
+- Tailwind CSS
+- Supabase (Postgres + RLS)
+- Vitest
 
-## Tech Stack
+## Setup
 
-- **Framework**: Next.js 15
-- **Language**: TypeScript
-- **Styling**: Tailwind CSS
-- **Content**: Markdown with front matter
-- **Deployment**: Vercel-ready
+1. Copy `.env.example` to `.env.local` and fill in values.
+2. Install dependencies: `npm install`
+3. Run the app: `npm run dev`
+4. Open [http://localhost:3000](http://localhost:3000)
 
-## Getting Started
+### Environment variables
 
-### Prerequisites
+| Variable | Purpose |
+|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Public read key (anon or publishable) |
+| `SUPABASE_SERVICE_ROLE_KEY` | Server-only writes (migrate + ingest) |
+| `INGEST_SECRET` | Shared secret for `POST /api/ingest/daily` |
+| `NEXT_PUBLIC_SITE_URL` | Canonical site URL (defaults to the Vercel app URL) |
 
-- Node.js 18+ 
-- npm, yarn, or pnpm
+## Database
 
-### Installation
+Schema SQL lives in `supabase/migrations/001_init.sql`.
 
-1. Clone the repository:
+Canonical topics and raw-tag aliases live in `scripts/taxonomy.json`.
+
+One-time import from the `_articles/` archive:
+
 ```bash
-git clone <your-repo-url>
-cd blog-starter-app
+npm run migrate:articles
 ```
 
-2. Install dependencies:
+## Daily ingest
+
+`POST /api/ingest/daily` with header `x-ingest-secret` and a JSON body of exactly three papers. The route upserts the edition and articles, maps tags, strips LLM preambles, and revalidates the home page, article paths, and feed.
+
+CLI helper:
+
 ```bash
-npm install
-# or
-yarn install
-# or
-pnpm install
+npm run ingest:daily -- ./payload.json
 ```
 
-3. Run the development server:
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-```
+## Scripts
 
-4. Open [http://localhost:3000](http://localhost:3000) in your browser.
+- `npm run dev` – local development
+- `npm run build` – production build
+- `npm run start` – serve the production build
+- `npm test` – unit tests
+- `npm run migrate:articles` – import `_articles/` into Supabase
+- `npm run ingest:daily` – POST a daily ingest payload
 
-## Project Structure
+## Routes
 
-```
-├── _articles/          # Article data (JSON format)
-├── _posts/             # Markdown blog posts
-├── public/             # Static assets
-│   └── assets/         # Images and media
-├── src/
-│   ├── app/            # Next.js App Router
-│   │   ├── _components/ # React components
-│   │   └── posts/      # Dynamic post pages
-│   ├── config/         # Configuration files
-│   ├── interfaces/     # TypeScript interfaces
-│   └── lib/            # Utility functions
-└── README.md
-```
+- `/` – broadsheet front page (search with `?q=&topic=&edition=`)
+- `/posts/[slug]` – article page
+- `/feed.xml` – RSS 2.0
+- `/sitemap.xml` – sitemap
+- `/api/ingest/daily` – authenticated ingest
 
-## Adding Content
+## Notes
 
-### Blog Posts
-Add new blog posts by creating Markdown files in the `_posts/` directory with front matter:
-
-```markdown
----
-title: "Your Post Title"
-date: "2024-01-01"
-excerpt: "Post excerpt"
-coverImage: "/assets/blog/your-post/cover.jpg"
-author: "Author Name"
----
-```
-
-### Articles
-Add structured articles by creating JSON files in the `_articles/` directory.
-
-## Deployment
-
-The easiest way to deploy is using [Vercel](https://vercel.com):
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new)
-
-## Customization
-
-- Update `src/config/brand.json` for site branding
-- Modify `src/config/hero.json` for hero section content
-- Customize components in `src/app/_components/`
-- Update styles in `src/app/globals.css`
-
-## License
-
-MIT License - feel free to use this project for your own blog!
+- `_articles/` is kept as an archive. New daily papers should go through the ingest API, not new JSON commits.
+- Production canonical URL defaults to `https://ai-research-blog-app.vercel.app`. Point `NEXT_PUBLIC_SITE_URL` at `https://aidemele.com` when the custom domain is ready.

@@ -14,31 +14,15 @@
     }
   },
   "site": {
-    "url": "https://aidemele.com",
+    "url": "https://ai-research-blog-app.vercel.app",
     "title": "AI Démêlé Studio",
     "subtitle": "Untangling the Web of AI Research"
   },
   "features": {
     "showReadingTime": true,
-    "showDifficulty": true,
+    "showDifficulty": false,
     "showCategories": true,
     "enableComments": false,
     "enableNewsletter": true
-  },
-  "categories": [
-    "Computer Vision",
-    "Natural Language Processing",
-    "Machine Learning",
-    "Deep Learning",
-    "Robotics",
-    "Reinforcement Learning",
-    "Neural Networks",
-    "AI Ethics",
-    "General AI"
-  ],
-  "difficultyLevels": [
-    "Beginner",
-    "Intermediate", 
-    "Advanced"
-  ]
+  }
 }
