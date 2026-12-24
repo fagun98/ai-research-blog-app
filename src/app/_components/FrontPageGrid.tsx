@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Article } from "@/interfaces/article";
 import { readingMinutesFromMarkdown } from "@/lib/reading-time";
 import DateFormatter from "./date-formatter";
+import { OriginalPaperLink } from "./OriginalPaperLink";
 import { Rule } from "./Rule";
 
 type FrontPageGridProps = {
@@ -42,12 +43,23 @@ export function FrontPageGrid({
                   {article.excerpt}
                 </p>
               )}
-              <p className="mt-3 font-sans text-[0.68rem] uppercase tracking-[0.14em] text-ink-muted">
+              <p className="mt-3 font-sans text-[0.68rem] uppercase tracking-[0.14em] text-ink-muted flex flex-wrap items-center gap-x-2 gap-y-1">
                 <DateFormatter dateString={article.published_at} />
-                <span className="mx-2 text-rule" aria-hidden>
+                <span className="text-rule" aria-hidden>
                   ·
                 </span>
-                {minutes} min
+                <span>{minutes} min</span>
+                {article.source_url && (
+                  <>
+                    <span className="text-rule" aria-hidden>
+                      ·
+                    </span>
+                    <OriginalPaperLink
+                      article={article}
+                      className="text-[0.65rem]"
+                    />
+                  </>
+                )}
               </p>
             </article>
           );

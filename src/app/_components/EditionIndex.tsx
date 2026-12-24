@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Article, Edition } from "@/interfaces/article";
 import DateFormatter from "./date-formatter";
+import { OriginalPaperLink } from "./OriginalPaperLink";
 import { Rule } from "./Rule";
 
 type EditionIndexProps = {
@@ -77,8 +78,19 @@ export function EditionIndex({
                   {article.title}
                 </Link>
               </h3>
-              <p className="mt-1 font-sans text-[0.7rem] text-ink-muted">
+              <p className="mt-1 font-sans text-[0.7rem] uppercase tracking-[0.12em] text-ink-muted flex flex-wrap items-center gap-x-2 gap-y-1">
                 <DateFormatter dateString={article.published_at} />
+                {article.source_url && (
+                  <>
+                    <span className="text-rule" aria-hidden>
+                      ·
+                    </span>
+                    <OriginalPaperLink
+                      article={article}
+                      className="text-[0.65rem] normal-case tracking-[0.12em]"
+                    />
+                  </>
+                )}
               </p>
             </article>
           ))}

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Article } from "@/interfaces/article";
 import { readingMinutesFromMarkdown } from "@/lib/reading-time";
+import { OriginalPaperLink } from "./OriginalPaperLink";
 import { Rule } from "./Rule";
 
 type FrontPageIndexProps = {
@@ -62,8 +63,20 @@ export function FrontPageIndex({ articles }: FrontPageIndexProps) {
                       {article.excerpt}
                     </p>
                   )}
-                  <p className="mt-2 font-sans text-[0.65rem] uppercase tracking-[0.14em] text-ink-muted">
-                    {minutes} min read
+                  <p className="mt-2 font-sans text-[0.65rem] uppercase tracking-[0.14em] text-ink-muted flex flex-wrap items-center gap-x-2 gap-y-1">
+                    <span>{minutes} min read</span>
+                    {article.source_url && (
+                      <>
+                        <span className="text-rule" aria-hidden>
+                          ·
+                        </span>
+                        <OriginalPaperLink
+                          article={article}
+                          variant="short"
+                          className="text-[0.62rem]"
+                        />
+                      </>
+                    )}
                   </p>
                 </div>
               </div>

@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Article } from "@/interfaces/article";
 import { readingMinutesFromMarkdown } from "@/lib/reading-time";
 import DateFormatter from "./date-formatter";
+import { OriginalPaperLink } from "./OriginalPaperLink";
 import { Rule } from "./Rule";
 
 type LeadStoryProps = {
@@ -71,13 +72,21 @@ export function LeadStory({ article }: LeadStoryProps) {
           </span>
           {minutes} min read
         </p>
-        <Link
-          href={`/posts/${article.slug}`}
-          className="inline-flex w-fit items-center gap-2 font-sans text-[0.72rem] uppercase tracking-[0.2em] text-accent border-b border-accent/40 pb-0.5 hover:border-accent hover:text-ink transition-colors duration-300"
-        >
-          Read Full Dispatch
-          <span aria-hidden>→</span>
-        </Link>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <Link
+            href={`/posts/${article.slug}`}
+            className="inline-flex w-fit items-center gap-2 font-sans text-[0.72rem] uppercase tracking-[0.2em] text-accent border-b border-accent/40 pb-0.5 hover:border-accent hover:text-ink transition-colors duration-300"
+          >
+            Read Full Dispatch
+            <span aria-hidden>→</span>
+          </Link>
+          {article.source_url && (
+            <OriginalPaperLink
+              article={article}
+              className="text-[0.72rem] tracking-[0.18em]"
+            />
+          )}
+        </div>
       </div>
     </article>
   );
