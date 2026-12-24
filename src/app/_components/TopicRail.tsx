@@ -28,14 +28,14 @@ export function TopicRail({
   return (
     <nav
       aria-label="Topics"
-      className="flex gap-4 overflow-x-auto py-3 font-sans text-xs uppercase tracking-[0.16em] border-y border-rule"
+      className="flex gap-5 overflow-x-auto py-3 font-sans text-[0.68rem] sm:text-xs uppercase tracking-[0.16em] border-y border-rule"
     >
       <Link
         href={hrefFor(null, q, edition)}
         className={
           !activeTopic
             ? "shrink-0 text-ink border-b border-ink pb-0.5"
-            : "shrink-0 text-ink-muted hover:text-ink"
+            : "shrink-0 text-ink-muted hover:text-ink transition-colors duration-300"
         }
       >
         All topics
@@ -47,7 +47,7 @@ export function TopicRail({
           className={
             activeTopic === topic.slug
               ? "shrink-0 text-ink border-b border-ink pb-0.5"
-              : "shrink-0 text-ink-muted hover:text-ink"
+              : "shrink-0 text-ink-muted hover:text-ink transition-colors duration-300"
           }
         >
           {topic.name}

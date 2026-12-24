@@ -4,7 +4,7 @@ import { Rule } from "./Rule";
 export function Colophon() {
   return (
     <footer className="mt-16 bg-paper-deep border-t border-rule">
-      <div className="max-w-6xl mx-auto px-5 py-10">
+      <div className="max-w-7xl mx-auto px-5 py-10">
         <Rule double className="mb-6" />
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div>
@@ -15,10 +15,7 @@ export function Colophon() {
             <p>Edited by {BRAND_CONFIG.author.name}</p>
             <p>Printed on the open web</p>
             <p>
-              <a
-                href="/feed.xml"
-                className="hover:text-accent transition-colors"
-              >
+              <a href="/feed.xml" className="link-ink">
                 RSS feed
               </a>
             </p>
@@ -28,7 +25,7 @@ export function Colophon() {
               <p>
                 <a
                   href={BRAND_CONFIG.author.social.twitter}
-                  className="hover:text-accent"
+                  className="link-ink"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -40,7 +37,7 @@ export function Colophon() {
               <p>
                 <a
                   href={BRAND_CONFIG.author.social.linkedin}
-                  className="hover:text-accent"
+                  className="link-ink"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -52,7 +49,7 @@ export function Colophon() {
               <p>
                 <a
                   href={BRAND_CONFIG.author.social.github}
-                  className="hover:text-accent"
+                  className="link-ink"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
