@@ -92,12 +92,12 @@ export default function RootLayout({
           color="#7F1D1D"
         />
         <link rel="shortcut icon" href="/favicon/favicon.ico" />
-        <meta name="msapplication-TileColor" content="#F3EBDD" />
+        <meta name="msapplication-TileColor" content="#F4ECE0" />
         <meta
           name="msapplication-config"
           content="/favicon/browserconfig.xml"
         />
-        <meta name="theme-color" content="#F3EBDD" />
+        <meta name="theme-color" content="#F4ECE0" />
         <link rel="alternate" type="application/rss+xml" href="/feed.xml" />
       </head>
       <body className="font-serif paper-grain text-ink antialiased">

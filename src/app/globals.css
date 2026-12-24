@@ -3,9 +3,9 @@
 @tailwind utilities;
 
 :root {
-  --paper: #f3ebdd;
-  --paper-deep: #e8dcc8;
-  --ink: #1c1917;
+  --paper: #f4ece0;
+  --paper-deep: #eae0cc;
+  --ink: #171513;
   --ink-muted: #57534e;
   --rule: #a8a29e;
   --accent: #7f1d1d;
@@ -23,6 +23,42 @@ body {
   min-height: 100vh;
 }
 
+@layer components {
+  .link-ink {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size: 0% 1px;
+    transition:
+      background-size 0.35s ease,
+      color 0.25s ease;
+  }
+
+  .link-ink:hover,
+  .link-ink:focus-visible {
+    background-size: 100% 1px;
+    color: var(--accent);
+  }
+
+  .drop-cap::first-letter {
+    float: left;
+    font-family: var(--font-display), Georgia, serif;
+    font-size: 3.75rem;
+    font-weight: 700;
+    line-height: 0.82;
+    padding: 0.08em 0.12em 0 0;
+    color: var(--accent);
+  }
+
+  .hairline-y {
+    border-left: 1px solid var(--rule);
+  }
+
+  .hairline-x {
+    border-top: 1px solid var(--rule);
+  }
+}
+
 @layer utilities {
   .line-clamp-2 {
     display: -webkit-box;
@@ -34,6 +70,13 @@ body {
   .line-clamp-3 {
     display: -webkit-box;
     -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .line-clamp-4 {
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
@@ -56,7 +99,18 @@ body {
 @keyframes lead-rise {
   from {
     opacity: 0;
-    transform: translateY(0.4rem);
+    transform: translateY(0.45rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes index-fade {
+  from {
+    opacity: 0;
+    transform: translateY(0.35rem);
   }
   to {
     opacity: 1;
@@ -66,17 +120,27 @@ body {
 
 .animate-rule-draw {
   transform-origin: center;
-  animation: rule-draw 0.7s ease-out both;
+  animation: rule-draw 0.75s ease-out both;
 }
 
 .animate-lead-rise {
-  animation: lead-rise 0.6s ease-out both;
+  animation: lead-rise 0.65s ease-out both;
+}
+
+.animate-index-fade {
+  animation: index-fade 0.55s ease-out both;
 }
 
 .paper-grain {
   background-color: var(--paper);
   background-image:
-    radial-gradient(rgba(28, 25, 23, 0.03) 0.5px, transparent 0.5px),
-    linear-gradient(180deg, rgba(232, 220, 200, 0.35), transparent 40%);
-  background-size: 3px 3px, 100% 100%;
+    radial-gradient(rgba(23, 21, 19, 0.035) 0.55px, transparent 0.55px),
+    linear-gradient(
+      180deg,
+      rgba(234, 224, 204, 0.55) 0%,
+      rgba(244, 236, 224, 0.15) 38%,
+      transparent 70%
+    ),
+    linear-gradient(90deg, rgba(234, 224, 204, 0.25), transparent 18%, transparent 82%, rgba(234, 224, 204, 0.25));
+  background-size: 3px 3px, 100% 100%, 100% 100%;
 }

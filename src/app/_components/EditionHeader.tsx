@@ -4,12 +4,14 @@ type EditionHeaderProps = {
   edition: Edition | null;
   volume?: number;
   issue?: number;
+  location?: string;
 };
 
 function formatWeekOf(edition: Edition): string {
   const raw = edition.week_of || edition.edition_date;
   const d = new Date(`${raw}T12:00:00Z`);
   return d.toLocaleDateString("en-US", {
+    weekday: "long",
     month: "long",
     day: "numeric",
     year: "numeric",
@@ -21,6 +23,7 @@ export function EditionHeader({
   edition,
   volume = 1,
   issue,
+  location = "New York",
 }: EditionHeaderProps) {
   const issueNumber =
     issue ??
@@ -31,17 +34,33 @@ export function EditionHeader({
   const weekLabel = edition ? formatWeekOf(edition) : "This week";
 
   return (
-    <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 py-3 font-sans text-xs sm:text-sm tracking-wide text-ink-muted">
-      <p>
-        <span className="text-accent font-semibold uppercase tracking-[0.18em]">
-          Vol. {toRoman(volume)}
-        </span>
-        <span className="mx-2 text-rule">·</span>
-        <span>No. {issueNumber}</span>
-        <span className="mx-2 text-rule">·</span>
-        <span>Week of {weekLabel}</span>
-      </p>
-      <p className="font-serif text-base text-ink">{title}</p>
+    <div className="mt-3 border-y border-ink py-[0.35rem]">
+      <div className="border-y border-rule py-2.5">
+        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2 font-sans text-[0.68rem] sm:text-xs tracking-[0.12em] uppercase text-ink-muted">
+          <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span className="text-accent font-semibold tracking-[0.18em]">
+              Vol. {toRoman(volume)}
+            </span>
+            <span className="text-rule" aria-hidden>
+              |
+            </span>
+            <span>No. {issueNumber}</span>
+            <span className="text-rule" aria-hidden>
+              |
+            </span>
+            <span>{weekLabel}</span>
+          </p>
+          <p className="flex flex-wrap items-center gap-x-2 gap-y-1 lg:justify-end">
+            <span className="normal-case tracking-normal font-serif text-sm text-ink">
+              {title}
+            </span>
+            <span className="text-rule" aria-hidden>
+              |
+            </span>
+            <span>{location}</span>
+          </p>
+        </div>
+      </div>
     </div>
   );
 }

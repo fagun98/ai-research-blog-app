@@ -2,6 +2,16 @@
   @apply font-serif text-lg leading-relaxed text-ink max-w-reading;
 }
 
+.markdown > p:first-of-type::first-letter {
+  float: left;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 3.75rem;
+  font-weight: 700;
+  line-height: 0.82;
+  padding: 0.08em 0.12em 0 0;
+  color: var(--accent);
+}
+
 .markdown p,
 .markdown ul,
 .markdown ol,
@@ -10,7 +20,7 @@
 }
 
 .markdown a {
-  @apply text-accent underline underline-offset-2 decoration-rule hover:decoration-accent;
+  @apply text-accent underline underline-offset-2 decoration-rule hover:decoration-accent transition-colors duration-300;
 }
 
 .markdown h2 {
