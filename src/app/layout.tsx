@@ -1,21 +1,55 @@
-import Footer from "@/app/_components/footer";
-import { CMS_NAME, HOME_OG_IMAGE_URL, BRAND_NAME, SITE_DESCRIPTION } from "@/lib/constants";
+import { Colophon } from "@/app/_components/Colophon";
+import {
+  BRAND_NAME,
+  HOME_OG_IMAGE_URL,
+  SITE_DESCRIPTION,
+} from "@/lib/constants";
+import { absoluteUrl } from "@/lib/site";
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { IBM_Plex_Sans, Playfair_Display, Source_Serif_4 } from "next/font/google";
 import cn from "classnames";
-import { ThemeSwitcher } from "./_components/theme-switcher";
 
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"] });
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const sourceSerif = Source_Serif_4({
+  subsets: ["latin"],
+  variable: "--font-serif",
+  display: "swap",
+});
+
+const ibmPlex = IBM_Plex_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-sans",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  title: BRAND_NAME,
+  metadataBase: new URL(absoluteUrl("/")),
+  title: {
+    default: BRAND_NAME,
+    template: `%s | ${BRAND_NAME}`,
+  },
   description: SITE_DESCRIPTION,
   openGraph: {
-    images: [HOME_OG_IMAGE_URL],
     title: BRAND_NAME,
     description: SITE_DESCRIPTION,
+    url: absoluteUrl("/"),
+    siteName: BRAND_NAME,
+    images: [{ url: absoluteUrl(HOME_OG_IMAGE_URL) }],
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: BRAND_NAME,
+    description: SITE_DESCRIPTION,
+    images: [absoluteUrl(HOME_OG_IMAGE_URL)],
   },
 };
 
@@ -25,7 +59,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html
+      lang="en"
+      className={cn(
+        playfair.variable,
+        sourceSerif.variable,
+        ibmPlex.variable,
+      )}
+    >
       <head>
         <link
           rel="apple-touch-icon"
@@ -48,23 +89,22 @@ export default function RootLayout({
         <link
           rel="mask-icon"
           href="/favicon/safari-pinned-tab.svg"
-          color="#000000"
+          color="#7F1D1D"
         />
         <link rel="shortcut icon" href="/favicon/favicon.ico" />
-        <meta name="msapplication-TileColor" content="#000000" />
+        <meta name="msapplication-TileColor" content="#F3EBDD" />
         <meta
           name="msapplication-config"
           content="/favicon/browserconfig.xml"
         />
-        <meta name="theme-color" content="#000" />
+        <meta name="theme-color" content="#F3EBDD" />
         <link rel="alternate" type="application/rss+xml" href="/feed.xml" />
       </head>
-      <body
-        className={cn(inter.className, "dark:bg-slate-900 dark:text-slate-400")}
-      >
-        <ThemeSwitcher />
-        <div className="min-h-screen">{children}</div>
-        <Footer />
+      <body className="font-serif paper-grain text-ink antialiased">
+        <div className="min-h-screen flex flex-col">
+          <div className="flex-1">{children}</div>
+          <Colophon />
+        </div>
       </body>
     </html>
   );

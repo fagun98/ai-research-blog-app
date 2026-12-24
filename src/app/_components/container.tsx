@@ -1,9 +1,14 @@
 type Props = {
   children?: React.ReactNode;
+  className?: string;
 };
 
-const Container = ({ children }: Props) => {
-  return <div className="container mx-auto px-5">{children}</div>;
+const Container = ({ children, className = "" }: Props) => {
+  return (
+    <div className={`max-w-6xl mx-auto px-5 ${className}`.trim()}>
+      {children}
+    </div>
+  );
 };
 
 export default Container;

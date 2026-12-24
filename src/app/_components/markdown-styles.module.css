@@ -1,18 +1,38 @@
 .markdown {
-  @apply text-lg leading-relaxed;
+  @apply font-serif text-lg leading-relaxed text-ink max-w-reading;
 }
 
 .markdown p,
 .markdown ul,
 .markdown ol,
 .markdown blockquote {
-  @apply my-6;
+  @apply my-5;
+}
+
+.markdown a {
+  @apply text-accent underline underline-offset-2 decoration-rule hover:decoration-accent;
 }
 
 .markdown h2 {
-  @apply text-3xl mt-12 mb-4 leading-snug;
+  @apply font-display text-3xl mt-10 mb-4 leading-snug text-ink;
 }
 
 .markdown h3 {
-  @apply text-2xl mt-8 mb-4 leading-snug;
+  @apply font-display text-2xl mt-8 mb-3 leading-snug text-ink;
+}
+
+.markdown ul {
+  @apply list-disc pl-6;
+}
+
+.markdown ol {
+  @apply list-decimal pl-6;
+}
+
+.markdown blockquote {
+  @apply border-l-2 border-accent pl-4 italic text-ink-muted;
+}
+
+.markdown code {
+  @apply font-sans text-sm bg-paper-deep px-1 py-0.5;
 }
