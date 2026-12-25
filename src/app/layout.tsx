@@ -1,4 +1,5 @@
 import { Colophon } from "@/app/_components/Colophon";
+import { ServiceWorkerRegister } from "@/app/_components/ServiceWorkerRegister";
 import {
   BRAND_NAME,
   HOME_OG_IMAGE_URL,
@@ -37,6 +38,11 @@ export const metadata: Metadata = {
     template: `%s | ${BRAND_NAME}`,
   },
   description: SITE_DESCRIPTION,
+  appleWebApp: {
+    capable: true,
+    title: "AI Démêlé Studio",
+    statusBarStyle: "default",
+  },
   openGraph: {
     title: BRAND_NAME,
     description: SITE_DESCRIPTION,
@@ -99,9 +105,16 @@ export default function RootLayout({
           content="/favicon/browserconfig.xml"
         />
         <meta name="theme-color" content="#F4ECE0" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-title" content="AI Démêlé Studio" />
+        <meta
+          name="apple-mobile-web-app-status-bar-style"
+          content="default"
+        />
         <link rel="alternate" type="application/rss+xml" href="/feed.xml" />
       </head>
       <body className="font-serif paper-grain text-ink antialiased">
+        <ServiceWorkerRegister />
         <div className="min-h-screen flex flex-col">
           <div className="flex-1">{children}</div>
           <Colophon />
