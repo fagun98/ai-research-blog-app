@@ -1,4 +1,5 @@
 import type { Edition } from "@/interfaces/article";
+import { AddToHomeScreen } from "@/app/_components/AddToHomeScreen";
 
 type EditionHeaderProps = {
   edition: Edition | null;
@@ -58,6 +59,7 @@ export function EditionHeader({
               |
             </span>
             <span>{location}</span>
+            <AddToHomeScreen />
           </p>
         </div>
       </div>
